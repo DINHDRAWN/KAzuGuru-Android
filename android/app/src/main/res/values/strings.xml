@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KAzuGuru</string>
+    <string name="title_activity_main">KAzuGuru</string>
+    <string name="package_name">app.kazuguru</string>
+    <string name="custom_url_scheme">app.kazuguru</string>
+</resources>

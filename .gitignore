@@ -1,0 +1,6 @@
+node_modules/
+# The built app file.
+dist/
+# Instructions and settings for Claude stay on this computer.
+CLAUDE.md
+.claude/

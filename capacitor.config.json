@@ -1,0 +1,8 @@
+{
+  "appId": "app.kazuguru",
+  "appName": "KAzuGuru",
+  "webDir": "../kazuguru-v8/kazuguru/app/dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

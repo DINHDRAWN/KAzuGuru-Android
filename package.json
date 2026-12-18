@@ -1,0 +1,17 @@
+{
+  "name": "kazuguru-android",
+  "private": true,
+  "type": "module",
+  "description": "The Android app of KAzuGuru: the web app from the main project, with Capacitor.",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "icons": "node scripts/icons.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}
