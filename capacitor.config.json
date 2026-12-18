@@ -4,5 +4,12 @@
   "webDir": "../kazuguru-v8/kazuguru/app/dist",
   "android": {
     "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    }
   }
 }
