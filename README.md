@@ -24,14 +24,14 @@ npm install
 npm run build
 ```
 
-The app file is `dist/KAzuGuru.apk`. Build it again after every change to the main project, so the app has the new version.
+The app file is `dist/KAzuGuru-<version>.apk`; the version is the build time, for example `2026.12.18-2114`. Build it again after every change to the main project, so the app has the new version. The phone shows the installed version under Settings › Apps › KAzuGuru.
 
 `npm run icons` renders the icons and splash screens again, for example after a new app icon.
 
 ## Install on the phone
 
 1. Install **Tailscale** from the Play Store, log in with the same account as your server, and switch it on.
-2. Copy `KAzuGuru.apk` to the phone (USB, "File transfer", into Downloads), open it in the **Files** app, and allow installing from that app when asked.
+2. Copy the newest `KAzuGuru-<version>.apk` to the phone (USB, "File transfer", into Downloads), open it in the **Files** app, and allow installing from that app when asked.
 3. Open KAzuGuru and enter the **Server** address, for example `https://<computer>.<tailnet>.ts.net`, then your login and password.
 
 The server must allow the app: by default it accepts calls from the Android app's origin (`https://localhost`, setting `APP_ORIGINS` in the main project). The app logs in with a token instead of a cookie.

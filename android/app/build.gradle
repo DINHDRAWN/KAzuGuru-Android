@@ -13,8 +13,9 @@ android {
     defaultConfig {
         applicationId "app.kazuguru"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Set by scripts/build.ts from the build time, so each app file is a newer version.
+        versionCode Integer.parseInt((project.findProperty('kazuguruVersionCode') ?: '1').toString())
+        versionName((project.findProperty('kazuguruVersionName') ?: '1.0').toString())
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

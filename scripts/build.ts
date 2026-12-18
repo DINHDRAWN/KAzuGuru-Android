@@ -3,8 +3,8 @@
  *
  * Builds the web app in the main project (KAZUGURU_DIR, default ../kazuguru-v8/kazuguru), copies
  * it into the Android project (Capacitor), and builds a debug app file with Gradle, using the Java
- * and the SDK that Android Studio installs. The file is copied to dist/KAzuGuru.apk (not in git),
- * ready to install on the phone.
+ * and the SDK that Android Studio installs. The file is copied to dist/KAzuGuru-<version>.apk (not
+ * in git), ready to install on the phone; the version is the build time.
  */
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -56,9 +56,20 @@ writeFileSync('capacitor.config.json', `${JSON.stringify(config, null, 2)}\n`);
 run('npx cap sync android');
 // Gradle finds the SDK through this file, which stays on this computer (it is in .gitignore).
 writeFileSync('android/local.properties', `sdk.dir=${sdk.replaceAll('\\', '\\\\')}\n`);
+// Each build is a newer version, shown under the phone's Settings › Apps › KAzuGuru, so it is clear
+// which build is installed. The code counts minutes since 2026, the name is the build time.
+const now = new Date();
+const versionCode = Math.floor((now.getTime() - Date.UTC(2026, 0, 1)) / 60_000);
+const two = (n: number) => String(n).padStart(2, '0');
+const versionName = `${now.getFullYear()}.${two(now.getMonth() + 1)}.${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
 // By full path: some Windows shells do not look in the current folder for a bare name.
-run(`"${resolve('android', windows ? 'gradlew.bat' : 'gradlew')}" assembleDebug`, 'android');
+run(
+  `"${resolve('android', windows ? 'gradlew.bat' : 'gradlew')}" assembleDebug -PkazuguruVersionCode=${versionCode} -PkazuguruVersionName=${versionName}`,
+  'android',
+);
 
 mkdirSync('dist', { recursive: true });
-copyFileSync('android/app/build/outputs/apk/debug/app-debug.apk', 'dist/KAzuGuru.apk');
-console.log('\nThe app file is ready: dist/KAzuGuru.apk');
+// The version is in the file name, so the phone's Downloads show which build a file is.
+const file = `dist/KAzuGuru-${versionName}.apk`;
+copyFileSync('android/app/build/outputs/apk/debug/app-debug.apk', file);
+console.log(`\nThe app file is ready: ${file}`);
